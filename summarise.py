@@ -25,7 +25,6 @@ def summarise(records):
     rows_index_very_high = 0
     rows_zero_actual_reading = 0
     total_forecast = 0
-    current_forecast = 0
 
     for record in records:
         rows_total += 1
