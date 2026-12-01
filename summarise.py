@@ -21,11 +21,12 @@ def summarise(records):
     average_forecast = 0
     highest_forecast = 0
     highest_time = None
-    rows_index_very_low = 0
-    rows_index_low = 0
-    rows_index_moderate = 0
-    rows_index_high = 0
-    rows_index_very_high = 0
+   # rows_index_very_low = 0
+   # rows_index_low = 0
+   # rows_index_moderate = 0
+   # rows_index_high = 0
+   # rows_index_very_high = 0
+    index_counts = {}
     rows_zero_actual_reading = 0
     total_forecast = 0
 
@@ -39,17 +40,7 @@ def summarise(records):
                 highest_time = record["from"]
         if  record["actual"] == '':
             rows_zero_actual_reading += 1         
-        if record["index"] == "very low":
-            rows_index_very_low += 1
-        elif record["index"] == "low":
-            rows_index_low += 1
-        elif record["index"] == "moderate":
-            rows_index_moderate += 1
-        elif record["index"] == "high":
-            rows_index_high += 1
-        elif record["index"] == "very high":
-            rows_index_very_high += 1
-        
+            index_counts[record["index"]] = index_counts.get(record["index"], 0) + 1
         if rows_total > 0:
             average_forecast = total_forecast / rows_total
     
@@ -57,13 +48,8 @@ def summarise(records):
     print(f"Average forecast: {average_forecast}")
     print(f"Highest forecast: {highest_forecast}")
     print(f"Highest time: {highest_time}")
-    print(f"Rows for index = 'very low': {rows_index_very_low}")
-    print(f"Rows for index = 'low': {rows_index_low}")
-    print(f"Rows for index = 'moderate': {rows_index_moderate}")
-    print(f"Rows for index = 'high': {rows_index_high}")
-    print(f"Rows for index = 'very high': {rows_index_very_high}")
-    print(f"Rows with zero 'actual' reading: {rows_zero_actual_reading}")
-
+    for index, count in index_counts.items():
+        print(f"Rows for index = '{index}': {count}")
 
 def main():
     records = read_records(INPUT_DIR)
