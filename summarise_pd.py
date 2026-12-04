@@ -5,9 +5,13 @@ from pathlib import Path
 INPUT_DIR = Path("output")
 
 def read_records(input_dir):
-    
-    
-pass
+    rows = {}
+    df = pd.read_csv(input_dir, index_col=0)
+    rows = pd.concat([df])
+    df.drop_duplicates(subset=rows, keep='last', inplace=True)    
+    return rows
+
+
 
 def summarise(records):
     
