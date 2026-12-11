@@ -16,13 +16,20 @@ def read_records(input_dir):
 
 def summarise(records):
     print("Total Rows:", records.shape[0])
-    print("Average Forecast:", round(records["forecast"].mean(), 1))
-    print("Highest Forecast:", records["forecast"].max())
-    print("Highest Time:", records.loc[records["forecast"].idxmax(), "from"])
+    print("Ave Fore:", round(records["forecast"].mean(), 1))
+    print("Highest Fore:", records["forecast"].max())
+    print("Highest time:", records.loc[records["forecast"].idxmax(), "from"])
     for index, count in records["index"].value_counts().items():
-        print(f"Rows for index '{index}': {count}")
-    print("No actual reading:", records["actual"].isna().sum())
+        print(index, count)
+    print("No actual read:", records["actual"].isna().sum())
     
+    
+
+    
+
+    
+    
+
 
 def main():
     df = read_records(INPUT_DIR)
